@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S4L4R-X • NEURAL BREACH</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=VT323&display=swap');
+
+:root {
+  --primary: #c026d3;     /* Vibrant Purple */
+  --crimson: #ff0033;     /* Deep Crimson */
+  --accent: #ff00aa;
+  --dark: #0a001f;
+  --darker: #050012;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  background: var(--darker);
+  color: #ff00aa;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(192, 38, 211, 0.08) 0%, transparent 70%),
+    linear-gradient(45deg, #0a001f 0%, #1a0033 100%);
+}
+
+canvas {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: -1;
+  opacity: 0.9;
+}
+
+.container {
+  padding: 40px 20px;
+  max-width: 1100px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  text-align: center;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  background: linear-gradient(90deg, #c026d3, #ff0033, #ff00aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 
+    0 0 30px #c026d3,
+    0 0 60px #ff0033,
+    0 0 90px #ff00aa;
+  margin-bottom: 20px;
+  animation: glitch 2s infinite alternate;
+}
+
+.subtitle {
+  text-align: center;
+  font-family: 'VT323', monospace;
+  font-size: 22px;
+  color: #ff00aa;
+  margin-bottom: 50px;
+  text-shadow: 0 0 15px #ff0033;
+  letter-spacing: 4px;
+}
+
+.section {
+  margin-top: 60px;
+}
+
+h2 {
+  color: #ff00aa;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 15px #c026d3;
+  border-bottom: 1px solid rgba(255, 0, 170, 0.3);
+  padding-bottom: 10px;
+}
+
+.card {
+  background: rgba(10, 0, 31, 0.85);
+  border: 2px solid var(--primary);
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 15px;
+  box-shadow: 
+    0 0 25px rgba(192, 38, 211, 0.4),
+    inset 0 0 20px rgba(255, 0, 51, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 0 40px rgba(192, 38, 211, 0.6),
+    inset 0 0 30px rgba(255, 0, 51, 0.2);
+  border-color: var(--crimson);
+}
+
+/* Terminal */
+.terminal {
+  background: #0a001f;
+  border: 2px solid #ff0033;
+  border-radius: 12px;
+  padding: 20px;
+  height: 180px;
+  overflow: auto;
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  color: #ff00aa;
+  box-shadow: inset 0 0 30px rgba(255, 0, 51, 0.3);
+  line-height: 1.4;
+}
+
+/* Form */
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: rgba(10, 0, 31, 0.8);
+  border: 1px solid #c026d3;
+  color: #ff99cc;
+  border-radius: 10px;
+  font-family: 'Orbitron', sans-serif;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #ff0033;
+  box-shadow: 0 0 20px rgba(255, 0, 51, 0.5);
+  color: white;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 40px;
+  background: linear-gradient(45deg, #c026d3, #ff0033);
+  border: none;
+  color: white;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  letter-spacing: 2px;
+  transition: all 0.4s ease;
+  box-shadow: 0 0 20px rgba(192, 38, 211, 0.6);
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255, 0, 51, 0.8);
+  background: linear-gradient(45deg, #ff0033, #c026d3);
+}
+
+/* Star Rating */
+.stars {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.stars i {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #4b0082;
+  text-shadow: 0 0 10px #ff00aa;
+}
+
+.stars i.active,
+.stars i:hover {
+  color: #ff00aa;
+  text-shadow: 0 0 20px #ff0033;
+}
+
+/* Matrix + Glitch Effects */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 3px); }
+  40% { transform: translate(-3px, -3px); }
+  60% { transform: translate(3px, 3px); }
+  80% { transform: translate(3px, -3px); }
+  100% { transform: translate(0); }
+}
+
+.glow-purple { text-shadow: 0 0 30px #c026d3; }
+.glow-crimson { text-shadow: 0 0 30px #ff0033; }
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+  <div class="title">S4L4R-X</div>
+  <div class="subtitle">NEURAL BREACH // SYSTEM COMPROMISED</div>
+
+  <div class="section">
+    <h2>💀 ROOT TERMINAL</h2>
+    <div class="card">
+      <div class="terminal" id="terminal">
+        <span style="color:#ff00aa;">[S4L4R-X] $ </span>Initializing quantum tunnel...<br>
+        <span style="color:#c026d3;">[S4L4R-X] $ </span>Decrypting firewall...<br>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>⭐ TRANSMIT REVIEW</h2>
+    <div class="card">
+      <div data-fs-success style="color:#00ff9c; font-family:VT323; font-size:18px;"></div>
+      <div data-fs-error style="color:#ff0033; font-family:VT323; font-size:18px;"></div>
+
+      <form id="review-form">
+        <input type="text" name="name" placeholder="OPERATIVE ALIAS (optional)" data-fs-field>
+        <input type="email" name="email" placeholder="SIGNAL NODE (email optional)" data-fs-field>
+        
+        <textarea name="message" placeholder="ENTER TRANSMISSION..." rows="5" required data-fs-field></textarea>
+        
+        <div class="stars" id="stars">
+          <i class="fa fa-star" data-val="1"></i>
+          <i class="fa fa-star" data-val="2"></i>
+          <i class="fa fa-star" data-val="3"></i>
+          <i class="fa fa-star" data-val="4"></i>
+          <i class="fa fa-star" data-val="5"></i>
+        </div>
+        
+        <input type="hidden" name="rating" id="rating">
+        <input type="text" name="_gotcha" style="display:none">
+        <input type="hidden" name="_subject" value="🔥 S4L4R K1NG REVIEW BREACH">
+
+        <button type="submit" data-fs-submit-btn>
+          <i class="fas fa-satellite-dish"></i> TRANSMIT TO VOID
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+// MATRIX BACKGROUND - Enhanced Purple/Crimson
+const c = document.getElementById('matrix');
+const ctx = c.getContext('2d');
+let width, height;
+
+function resize() {
+  width = c.width = window.innerWidth;
+  height = c.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const chars = "01アイウエオカキクケコハヒフヘホネオアエィュョ0123456789";
+const fontSize = 15;
+const columns = width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(10, 0, 31, 0.08)';
+  ctx.fillRect(0, 0, width, height);
+  
+  ctx.fillStyle = '#ff00aa';
+  ctx.font = `${fontSize}px monospace`;
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = chars[Math.floor(Math.random() * chars.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+}
+setInterval(drawMatrix, 35);
+
+// TERMINAL
+function log(msg) {
+  const t = document.getElementById('terminal');
+  const timestamp = `<span style="color:#c026d3">[${new Date().toLocaleTimeString()}]</span> `;
+  t.innerHTML += timestamp + msg + "<br>";
+  t.scrollTop = t.scrollHeight;
+}
+
+// STAR RATING
+const stars = document.querySelectorAll('#stars i');
+stars.forEach(star => {
+  star.addEventListener('click', () => {
+    const val = star.getAttribute('data-val');
+    document.getElementById('rating').value = val;
+    
+    stars.forEach(s => s.classList.remove('active'));
+    for (let i = 0; i < val; i++) {
+      stars[i].classList.add('active');
+    }
+  });
+});
+
+// FORM SUBMIT LOGS
+const form = document.getElementById('review-form');
+form.addEventListener('submit', () => {
+  log('Encrypting payload with quantum cipher...');
+  setTimeout(() => log('Bypassing neural firewall...'), 600);
+  setTimeout(() => log('SIGNAL TRANSMITTED TO THE VOID.'), 1200);
+});
+
+// Formspree
+window.formspree = window.formspree || function(){(formspree.q = formspree.q || []).push(arguments)};
+formspree('initForm', {formElement: '#review-form', formId: 'maqarywd'});
+
+</script>
+
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+  </html>
